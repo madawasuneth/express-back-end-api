@@ -1,6 +1,11 @@
 /**
  * @swagger
  * components:
+ *   securitySchemes:
+ *     bearerAuth:
+ *       type: http
+ *       scheme: bearer
+ *       bearerFormat: JWT
  *   schemas:
  *     User:
  *       type: object
@@ -34,6 +39,16 @@ import logger from '@utils/logger';
  * @swagger
  * /users:
  *   post:
+ *     parameters:
+ *       - in: header
+ *         name: x-client-type
+ *         schema:
+ *           type: string
+ *         required: false
+ *         description: Set to 'mobile' to use Bearer token in Authorization header (required for mobile clients)
+ *         default: mobile
+ *     security:
+ *       - bearerAuth: []
  *     summary: Create a new user
  *     tags: [Users]
  *     requestBody:
@@ -87,6 +102,15 @@ export const createUser = async (req: Request, res: Response) => {
  * @swagger
  * /users:
  *   get:
+ *     parameters:
+ *       - in: header
+ *         name: x-client-type
+ *         schema:
+ *           type: string
+ *         required: false
+ *         description: Set to 'mobile' to use Bearer token in Authorization header (required for mobile clients)
+ *     security:
+ *       - bearerAuth: []
  *     summary: Get all users
  *     tags: [Users]
  *     responses:
@@ -122,6 +146,15 @@ export const getUsers = async (_req: Request, res: Response) => {
  * @swagger
  * /users/{id}:
  *   get:
+ *     parameters:
+ *       - in: header
+ *         name: x-client-type
+ *         schema:
+ *           type: string
+ *         required: false
+ *         description: Set to 'mobile' to use Bearer token in Authorization header (required for mobile clients)
+ *     security:
+ *       - bearerAuth: []
  *     summary: Get a user by ID
  *     tags: [Users]
  *     parameters:
@@ -165,6 +198,15 @@ export const getUser = async (req: Request, res: Response) => {
  * @swagger
  * /users/{id}:
  *   put:
+ *     parameters:
+ *       - in: header
+ *         name: x-client-type
+ *         schema:
+ *           type: string
+ *         required: false
+ *         description: Set to 'mobile' to use Bearer token in Authorization header (required for mobile clients)
+ *     security:
+ *       - bearerAuth: []
  *     summary: Update a user
  *     tags: [Users]
  *     parameters:
@@ -224,6 +266,15 @@ export const updateUser = async (req: Request, res: Response) => {
  * @swagger
  * /users/{id}:
  *   delete:
+ *     parameters:
+ *       - in: header
+ *         name: x-client-type
+ *         schema:
+ *           type: string
+ *         required: false
+ *         description: Set to 'mobile' to use Bearer token in Authorization header (required for mobile clients)
+ *     security:
+ *       - bearerAuth: []
  *     summary: Delete a user
  *     tags: [Users]
  *     parameters:

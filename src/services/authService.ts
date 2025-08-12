@@ -1,4 +1,3 @@
-
 import User from '@models/user';
 import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
@@ -26,6 +25,15 @@ export const verifyRefreshToken = async (refreshToken: string) => {
     const { iat, exp, ...userPayload } = payload;
     const token = jwt.sign(userPayload, JWT_SECRET, { expiresIn: JWT_EXPIRES_IN });
     return { token };
+  } catch {
+    return null;
+  }
+};
+
+export const getUserFromToken = (token: string) => {
+  try {
+    const payload = jwt.verify(token, JWT_SECRET) as any;
+    return payload;
   } catch {
     return null;
   }
